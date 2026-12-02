@@ -17,7 +17,7 @@ public abstract class GenericDAO<T> {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
-            session.save(t);
+            session.persist(t);
             transaction.commit();
             return true;
         } catch (Exception e) {
@@ -33,7 +33,7 @@ public abstract class GenericDAO<T> {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
-            session.update(t);
+            session.merge(t);
             transaction.commit();
             return true;
         } catch (Exception e) {
@@ -49,7 +49,7 @@ public abstract class GenericDAO<T> {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
-            session.remove(t);
+            session.remove(session.contains(t) ? t : session.merge(t)); // t viene de otra sesión (detached)
             transaction.commit();
             return true;
         } catch (Exception e) {
