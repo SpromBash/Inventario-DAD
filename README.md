@@ -24,7 +24,7 @@ Built with **JavaFX** for the UI and **Hibernate (JPA)** on top of **MySQL**.
 |---|---|
 | UI | JavaFX 20 (FXML + CSS) |
 | Persistence | Hibernate ORM 6.6 · JPA annotations |
-| Database | MySQL 8 (Connector/J 8.0.33) |
+| Database | MySQL 8 (Connector/J 26.10.0) |
 | Build | Maven (wrapper included) · Java 22 |
 
 ## Architecture
@@ -45,8 +45,15 @@ src/main/resources/
 
 1. Create an empty local MySQL database called `inventario_hib`. Hibernate creates
    the tables on first run (`hbm2ddl.auto=update`).
-2. Check the connection settings in `src/main/resources/hibernate.cfg.xml`
-   (by default `localhost:3306`, user `root`, empty password: development settings only).
+2. Set the connection as environment variables (they are never stored in the repo;
+   see `.env.example`). The app stops with a clear message if one is missing:
+
+   ```powershell
+   $env:INVENTARIO_DB_USER = "inventario"
+   $env:INVENTARIO_DB_PASSWORD = "..."
+   # optional, default jdbc:mysql://localhost:3306/inventario_hib
+   $env:INVENTARIO_DB_URL = "jdbc:mysql://localhost:3306/inventario_hib"
+   ```
 3. Run:
 
 ```bash
